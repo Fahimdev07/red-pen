@@ -79,7 +79,12 @@
         this.scratch(1800, 0.45, 0.22, 0.85);
         [0, 4, 7].forEach((n, i) => this.tone(523 * 2 ** (n / 12), 523 * 2 ** (n / 12), 0.25, 0.12, 0.25 + i * 0.09));
       }
-      if (name === "over") [392, 330, 262].forEach((f, i) => this.tone(f, f * 0.98, 0.35, 0.15, 0.4 + i * 0.16));
+      if (name === "over" && e.won) {
+        // A little fanfare, climbing to a long top note.
+        [523, 659, 784, 1047, 784].forEach((f, i) => this.tone(f, f, 0.2, 0.15, 0.1 + i * 0.13));
+        [1047, 1319, 1568].forEach((f) => this.tone(f, f, 0.9, 0.09, 0.78));
+      }
+      if (name === "over" && !e.won) [392, 330, 262].forEach((f, i) => this.tone(f, f * 0.98, 0.35, 0.15, 0.4 + i * 0.16));
     }
   }
 

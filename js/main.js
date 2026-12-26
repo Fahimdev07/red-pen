@@ -17,6 +17,7 @@
   const artist = new Artist($("page"));
   const sound = new Sound(saved.get("sound") !== "off");
   let best = Number(saved.get("best")) || 0;
+  let bestBefore = best; // what it was when this game started
   // The score you had on reaching each page. A page you haven't reached has no
   // entry, so the length of this list is also how many pages are unlocked.
   let reached = readReached();
@@ -25,6 +26,7 @@
   let screen = "start"; // "start", "playing", "paused" or "over"
   let freeze = 0; // a short stop on big moments, so they land
   let result = null;
+  let endTimer; // waits a moment before showing the end screen
 
   function readReached() {
     try {
@@ -50,6 +52,8 @@
         ? [15, long(clientHeight, clientWidth)]
         : [long(clientWidth, clientHeight), 15];
     freeze = 0;
+    clearTimeout(endTimer);
+    bestBefore = best;
     // Size the drawing first: the game announces page 1 as soon as it is made.
     artist.cols = cols;
     artist.rows = rows;
@@ -64,6 +68,8 @@
     $("pause").disabled = name !== "playing" && name !== "paused";
     document.body.classList.toggle("playing", name === "playing");
     if (name !== "playing") freeMouse();
+    // With only page 1 unlocked, there is nothing to choose yet.
+    $("choose").hidden = $("leave").hidden = reached.length < 2;
     showLabels();
     const main = $(name)?.querySelector(".main");
     if (main) main.focus({ preventScroll: true });
@@ -117,6 +123,8 @@
     artist.onEvent(name, e);
     sound.onEvent(name, e);
     if (name === "capture" && e.count > 1) freeze = Math.min(0.05 + e.count * 0.02, 0.16);
+    // Save a new best straight away, so closing the tab can't lose it.
+    if (name === "capture" && game.score > best) saved.set("best", (best = game.score));
     if (name === "hit") freeze = 0.22;
     if (name === "page") {
       showHint(`Page ${e.page}. ${e.hint}`);
@@ -131,13 +139,12 @@
     }
     if (name === "over") {
       result = e;
-      const record = e.score > best;
-      if (record) saved.set("best", (best = e.score));
+      const record = e.score > bestBefore;
       if (e.won) {
         saved.set("finished", "yes");
         chosen = 1;
       }
-      setTimeout(() => finish(record), e.won ? 200 : 900);
+      endTimer = setTimeout(() => finish(record), e.won ? 200 : 900);
     }
   }
 
@@ -281,11 +288,13 @@
 
   $("play").onclick = play;
   $("again").onclick = play;
-  $("choose").onclick = () => {
-    newGame();
-    showPicker();
-    show("start");
-  };
+  for (const id of ["choose", "leave"]) {
+    $(id).onclick = () => {
+      newGame();
+      showPicker();
+      show("start");
+    };
+  }
   $("resume").onclick = togglePause;
   // Clicked buttons give up focus, so Space or Enter can't press them mid-game.
   const button = (id, action) => {
