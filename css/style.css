@@ -1,0 +1,185 @@
+/* A squared maths notebook lying on brown book-cover paper. */
+:root {
+  --paper: #fbfcfa;
+  --cover: #b98d5e;
+  --print: #2a3138; /* printed text */
+  --print-soft: #565f68;
+  --rule: #aebfcd;
+  --red: #d01f2e;
+  --red-dark: #a81422;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--cover);
+  color: var(--print);
+  /* The plain serif of a printed exam paper. */
+  font: 17px/1.45 Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Serif", Georgia, serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#sheet {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding:
+    max(10px, env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
+}
+
+/* ---------- printed strip at the top of the page ---------- */
+
+header {
+  width: var(--page-width, 100%);
+  min-width: min(100%, 400px);
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  padding: 6px 14px;
+  background: var(--paper);
+  border-bottom: 2px solid var(--red);
+}
+header p { margin: 0; color: var(--print-soft); white-space: nowrap; }
+header b { color: var(--print); font-variant-numeric: tabular-nums; }
+
+#lives { display: flex; gap: 6px; margin-left: auto; min-height: 20px; }
+#lives i { /* a small red pen */
+  width: 7px;
+  height: 20px;
+  background: linear-gradient(var(--red-dark) 26%, var(--red) 26% 74%, #b4b9be 74%);
+  clip-path: polygon(0 0, 100% 0, 100% 74%, 50% 100%, 0 74%);
+}
+
+/* ---------- the page ---------- */
+
+#board {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.playing #board { cursor: none; }
+#page { display: block; box-shadow: 0 3px 14px rgba(60, 35, 10, .3); }
+
+.card {
+  position: absolute;
+  width: min(440px, calc(100% - 24px));
+  max-height: 100%;
+  overflow: auto;
+  touch-action: pan-y;
+  padding: 22px 24px;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 4px 18px rgba(40, 50, 60, .18);
+}
+.card h1, .card h2 { text-wrap: balance; margin: 0 0 12px; font-size: 24px; line-height: 1.25; }
+.card p { margin: 0 0 12px; text-wrap: pretty; }
+.card .small { margin: 16px 0 0; font-size: 15px; color: var(--print-soft); }
+#title { display: block; width: 100%; height: 108px; }
+#grade { display: block; width: 100%; height: 132px; margin-bottom: 10px; }
+
+.touch { display: none; }
+@media (pointer: coarse) {
+  .touch { display: block; }
+  .keys { display: none; }
+}
+
+#picker p { margin: 0 0 6px; color: var(--print-soft); }
+#pages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0 auto 16px; max-width: 300px; }
+#pages button { padding: 0; }
+
+/* What is new on this page. It sits above the page and never blocks play. */
+#hint {
+  position: absolute;
+  top: 14px;
+  margin: 0;
+  padding: 7px 16px;
+  max-width: calc(100% - 24px);
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s;
+}
+.playing #hint.show { opacity: 1; }
+header .low, header .low b { color: var(--red); }
+
+.bugs { margin: 0 0 18px; padding: 0; list-style: none; text-align: left; }
+.bugs li { padding: 7px 0; border-bottom: 1px solid var(--rule); }
+
+/* ---------- buttons ---------- */
+
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  color: var(--print);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+button:hover:not(:disabled) { border-color: var(--print-soft); }
+button:focus-visible { outline: 3px solid var(--print); outline-offset: 2px; }
+button:disabled { color: #6d757d; cursor: default; }
+button[aria-pressed="true"] { background: var(--print); border-color: var(--print); color: var(--paper); }
+
+.main { min-width: 150px; background: var(--red); border-color: var(--red); color: #fff; font-weight: 700; }
+.main:hover:not(:disabled) { background: var(--red-dark); border-color: var(--red-dark); }
+
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+footer { display: flex; justify-content: center; gap: 8px; }
+
+/* ---------- small and short screens ---------- */
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  #sheet { padding-left: 6px; padding-right: 6px; }
+  header { gap: 0 clamp(6px, 2.4vw, 12px); padding: 5px 8px; font-size: 14px; }
+  #lives { gap: 4px; }
+  .limited .best { display: none; } /* make room for the turn counter */
+  .card { padding: 18px; }
+  button { padding: 0 13px; }
+  footer { gap: 6px; }
+  .key { display: none; }
+}
+@media (max-width: 330px) {
+  footer button { padding: 0 8px; font-size: 14px; }
+}
+
+@media (max-height: 480px) {
+  #sheet { gap: 4px; padding-top: 4px; padding-bottom: 4px; }
+  header { padding: 2px 10px; }
+  .card { padding: 10px 18px; }
+  .card p { margin-bottom: 8px; }
+  #title { height: 64px; }
+  #grade { height: 76px; }
+}

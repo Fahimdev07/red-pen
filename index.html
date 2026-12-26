@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Red Pen</title>
+  <meta name="description" content="Bugs are crawling over your homework. Circle them in red ink before they reach your pen.">
+  <meta name="theme-color" content="#b98d5e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbfcfa'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='10' fill='none' stroke='%23d01f2e' stroke-width='3'/%3E%3Cellipse cx='16' cy='16' rx='5' ry='3.6' fill='%2322304f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="sheet">
+    <header>
+      <p>Page <b id="number">1</b></p>
+      <p id="turns-left" hidden>Turns <b id="turns">15</b></p>
+      <p>Score <b id="score">0</b></p>
+      <p class="best">Best <b id="best">0</b></p>
+      <p>Bugs left <b id="left">0</b></p>
+      <div id="lives" role="img" aria-label="3 pens left"></div>
+    </header>
+
+    <div id="board">
+      <canvas id="page" role="img" aria-label="A squared notebook page with bugs crawling on it"></canvas>
+
+      <p id="hint" role="status"></p>
+
+      <section id="start" class="card">
+        <h1><canvas id="title" role="img" aria-label="Red Pen"></canvas></h1>
+        <p>Bugs are crawling over your homework. Circle them in red ink before they reach your pen.</p>
+        <p class="touch">Swipe to steer. Keep your finger down to keep turning.</p>
+        <p class="keys">Slide your mouse to steer, or use the arrow keys. Press Esc to pause and get your pointer back.</p>
+        <div id="picker" hidden>
+          <p id="picker-label">Pick a page</p>
+          <div id="pages" role="group" aria-labelledby="picker-label"></div>
+        </div>
+        <button id="play" class="main">Start</button>
+        <p class="small">Catch several in one circle for a much bigger score. The edge of the page doesn’t count as ink.</p>
+      </section>
+
+      <section id="paused" class="card" hidden>
+        <h2>Paused</h2>
+        <ul class="bugs">
+          <li><b>Ants</b> take the shortest way to your pen.</li>
+          <li><b>Beetles</b> run ahead to cut you off.</li>
+          <li><b>Silverfish</b> eat through ink.</li>
+          <li><b>Ladybirds</b> run away. Circle one for an extra pen.</li>
+        </ul>
+        <button id="resume" class="main">Resume</button>
+      </section>
+
+      <section id="over" class="card" hidden>
+        <canvas id="grade" role="img"></canvas>
+        <h2 id="result"></h2>
+        <p id="details"></p>
+        <div class="row">
+          <button id="again" class="main" aria-describedby="result details">Play again</button>
+          <button id="choose">Choose page</button>
+          <button id="copy">Copy result</button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <button id="working" aria-pressed="false" title="Pencil in the distance from your pen to every square (X)">Show working</button>
+      <button id="sound" title="Turn sound on or off (M)">Sound on</button>
+      <button id="pause" title="Pause or resume (P)">Pause</button>
+    </footer>
+  </main>
+
+  <noscript>Red Pen needs JavaScript to run.</noscript>
+  <script src="js/grid.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/handwriting.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
