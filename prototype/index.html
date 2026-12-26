@@ -113,7 +113,7 @@ const Logic = (() => {
     if (trapped.includes(s.bug)) {
       return { ...s, bug: null, caught: trapped, ink: Array(COLS * ROWS).fill(0), said: "Circle closed. The bug was inside, so it is caught and the ink is used up." };
     }
-    if (s.awake && s.turn % 2 === 0) {
+    if (s.awake && s.bug !== s.pen && s.turn % 2 === 0) {
       const dist = distances(s);
       const next = neighbours(s.bug).filter((n) => dist[n] !== null).sort((a, b) => dist[a] - dist[b])[0];
       if (next === undefined) s.said += " The bug has no way out.";

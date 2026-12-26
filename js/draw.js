@@ -118,7 +118,8 @@
       const { ctx, cell } = this;
       this.clock += dt;
       for (const fx of this.effects) fx.age += dt;
-      this.effects = this.effects.filter((fx) => fx.age < fx.life + (fx.delay || 0));
+      // The clean sheet ("turn") stays until the next page starts and clears it.
+      this.effects = this.effects.filter((fx) => fx.kind === "turn" || fx.age < fx.life + (fx.delay || 0));
       this.shake = Math.max(0, this.shake - dt);
 
       ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
@@ -425,7 +426,8 @@
     drawEffects(kinds) {
       for (const fx of this.effects) {
         if (!kinds.includes(fx.kind)) continue;
-        const t = (fx.age - (fx.delay || 0)) / fx.life;
+        let t = (fx.age - (fx.delay || 0)) / fx.life;
+        if (fx.kind === "turn") t = Math.min(1, t);
         if (t >= 0 && t <= 1) this[fx.kind + "Effect"](fx, t);
       }
       this.ctx.globalAlpha = 1;

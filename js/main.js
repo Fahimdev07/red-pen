@@ -29,7 +29,8 @@
   function readReached() {
     try {
       const list = JSON.parse(saved.get("pages"));
-      const fine = Array.isArray(list) && list.length > 0 && list.every(Number.isFinite);
+      const isScore = (n) => Number.isInteger(n) && n >= 0;
+      const fine = Array.isArray(list) && list.length > 0 && list.every(isScore);
       return fine ? list.slice(0, LEVELS.length) : [0];
     } catch {
       return [0];

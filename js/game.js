@@ -525,7 +525,8 @@
       const pen = this.positionOf(this.pen);
       this.lives--;
       this.turnsLeft = this.settings.turns ?? Infinity; // the next pen is a fresh one
-      if (reason === "turns") {
+      if (this.pen.next < 0) {
+        // Standing still, so the new pen sets off afresh, for free.
         this.pen.dir = null;
         this.pen.queue = [];
       }

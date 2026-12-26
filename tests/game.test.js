@@ -234,6 +234,18 @@ test("running out of turns costs a pen, but only once the pen is stuck", () => {
   assert.equal(events.find((e) => e.name === "hit").reason, "turns");
 });
 
+test("a new pen sets off for free if the old one was caught standing still", () => {
+  const { game } = quietGame({ page: 9 });
+  game.steer("right");
+  run(game, 3); // stuck at the right edge, with turns left
+  assert.equal(game.pen.next, -1);
+  game.losePen("bug");
+  game.steer("left");
+  run(game, 0.3);
+  assert.equal(game.pen.dir, "left");
+  assert.equal(game.turnsLeft, 15);
+});
+
 test("clearing the last page wins the game", () => {
   const { game, events } = quietGame({ page: LEVELS.length, score: 500 });
   game.phase = "turning";
