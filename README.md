@@ -2,13 +2,15 @@
 
 Bugs are crawling over your homework. Circle them in red ink before they reach your pen.
 
+**[Play it in your browser](https://red-pen-game.pages.dev)**
+
 A small browser game in plain HTML, CSS and JavaScript. No libraries, no build step, no image or sound files used by the game: everything is drawn and played by code.
 
 ![Five bugs chasing the red pen across a squared notebook page](images/play.png)
 
 ## Play
 
-Open `index.html` in a browser.
+Go to **[red-pen-game.pages.dev](https://red-pen-game.pages.dev)**, or download this folder and open `index.html`.
 
 | | Laptop | Phone |
 |---|---|---|
